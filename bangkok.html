@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinéraire Bangkok 7 Jours - Thailand Dream Tours</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <style>
+    /* === PAGE ITINÉRAIRE BANGKOK === */
+
+/* Image de fond spécifique pour le header de Bangkok */
+.hero-bangkok {
+    background: linear-gradient(rgba(0, 51, 102, 0.5), rgba(0, 51, 102, 0.5)), url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1600&q=80') center/cover;
+    height: 40vh; /* Un peu moins haut que l'accueil */
+}
+
+/* Conteneur principal de l'itinéraire */
+.itinerary-section {
+    padding: 60px 5%;
+    max-width: 900px;
+    margin: 0 auto; /* Permet de centrer le texte au milieu de l'écran */
+}
+
+.itinerary-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.itinerary-header h2 {
+    color: var(--dark-blue);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Style de chaque jour (Ligne verticale bleue à gauche) */
+.day-card {
+    border-left: 4px solid var(--primary-blue);
+    padding-left: 25px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.day-title {
+    color: var(--dark-blue);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+/* L'étiquette "Jour X" */
+.day-title span {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 1rem;
+    margin-right: 15px;
+}
+
+/* Bouton de réservation en bas */
+.itinerary-action {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #ddd;
+}
+
+.price-summary {
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+}
+
+.price-summary strong {
+    color: var(--primary-blue);
+    font-size: 2rem;
+}
+
+/* === QUESTIONNAIRE DE PERSONNALISATION === */
+.customization-form {
+    background-color: var(--light-blue); /* Fond bleu très clair pour détacher le bloc */
+    padding: 60px 5%;
+    margin-top: 40px;
+}
+
+.form-container {
+    background: var(--white);
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.form-container p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--gray-text);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+/* Style des listes déroulantes et de la zone de texte */
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: var(--gray-text);
+    background-color: var(--gray-bg);
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+/* Effet visuel quand on clique sur un champ */
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    background-color: var(--white);
+}
+
+/* Bouton d'envoi élargi */
+.btn-submit {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+ </style>
+    <!-- HEADER (Identique à l'accueil) -->
+    <header>
+        <div class="logo">🐘 Thailand <span>Dream Tours</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Destinations</a></li>
+                <li><a href="#">Circuits</a></li>
+                <li><a href="#">Sur Mesure</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="btn-primary">Demander un Devis</button>
+    </header>
+
+    <!-- HERO SECTION BANGKOK -->
+    <section class="hero hero-bangkok">
+        <h1>Vibration Bangkok</h1>
+        <p>7 jours pour explorer la Cité des Anges</p>
+    </section>
+
+    <!-- SECTION CHOIX DE LA FORMULE -->
+    <section class="packages-section">
+        <h2>Choisissez la durée de votre séjour</h2>
+        <div class="packages-grid">
+            
+            <!-- Formule 7 Jours -->
+            <a href="#itinerary" class="package-card">
+                <h3>7 Jours</h3>
+                <p>L'essentiel de la région</p>
+                <span class="btn-outline">Voir l'itinéraire</span>
+            </a>
+            
+            <!-- Formule 10 Jours -->
+            <a href="#itinerary" class="package-card">
+                <h3>10 Jours</h3>
+                <p>Le grand classique</p>
+                <span class="btn-outline">Voir l'itinéraire</span>
+            </a>
+            
+            <!-- Formule 14 Jours -->
+            <a href="#itinerary" class="package-card">
+                <h3>14 Jours</h3>
+                <p>Exploration totale</p>
+                <span class="btn-outline">Voir l'itinéraire</span>
+            </a>
+            
+            <!-- Formule Sur Mesure -->
+            <a href="#custom-form" class="package-card highlight-card">
+                <h3>Personnalisée</h3>
+                <p>Créé à 100% pour vous</p>
+                <span class="btn-primary">Créer mon voyage</span>
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- ITINÉRAIRE DÉTAILLÉ -->
+    <section class="itinerary-section">
+        <div class="itinerary-header">
+            <h2>Votre programme jour par jour</h2>
+            <p>Un équilibre parfait entre culture incontournable, immersion locale et modernité.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 1</span> Arrivée et acclimatation</h3>
+            <p>Accueil à l'aéroport Suvarnabhumi par notre guide francophone. Transfert privé vers votre hôtel. En fin d'après-midi, première immersion avec une balade dans le quartier animé de Sukhumvit ou Khao San Road. Dîner de bienvenue de spécialités thaïes.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 2</span> Les Joyaux de la Couronne</h3>
+            <p>Matinée consacrée à la visite du majestueux Palais Royal et du Wat Phra Kaew (Temple du Bouddha d'Émeraude). L'après-midi, découverte du Wat Pho, célèbre pour son immense Bouddha couché recouvert de feuilles d'or.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 3</span> Le Fleuve des Rois et Chinatown</h3>
+            <p>Traversée du fleuve Chao Phraya pour admirer le Wat Arun (Temple de l'Aube). Balade en bateau longue-queue sur les Khlongs (canaux) historiques de Thonburi. Le soir, plongez dans l'effervescence de Chinatown (Yaowarat) pour un parcours street-food inoubliable.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 4</span> Marchés Flottants et Train</h3>
+            <p>Excursion à l'extérieur de la ville. Visite du célèbre marché flottant de Damnoen Saduak où les marchands vendent leurs produits depuis leurs barques. Continuation vers l'incroyable marché de Maeklong, installé directement sur des voies ferrées en activité.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 5</span> L'ancienne capitale : Ayutthaya</h3>
+            <p>Départ pour Ayutthaya (classée au patrimoine mondial de l'UNESCO). Exploration à vélo ou en tuk-tuk des ruines spectaculaires de cette ancienne capitale du Royaume de Siam. Retour à Bangkok en fin d'après-midi.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 6</span> Modernité, Shopping et Vue panoramique</h3>
+            <p>Journée libre pour le shopping. Explorez les immenses centres commerciaux (Siam Paragon, MBK) ou le mythique marché du week-end de Chatuchak. Pour votre dernière soirée, profitez d'un cocktail sur un "Rooftop" avec une vue imprenable sur les gratte-ciels illuminés.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jour 7</span> Détente et Départ</h3>
+            <p>Profitez de votre matinée pour un massage thaïlandais traditionnel afin de vous détendre avant le vol. Transfert privé vers l'aéroport en fonction de vos horaires de vol pour le retour.</p>
+        </div>
+
+        <div class="itinerary-action">
+            <p class="price-summary">À partir de <strong>450 €</strong> / personne</p>
+            <button class="btn-primary">Réserver ce circuit</button>
+        </div>
+    </section>
+
+    <!-- SECTION QUESTIONNAIRE DE PERSONNALISATION -->
+    <section class="customization-form">
+        <div class="form-container">
+            <h2>Personnalisez ce voyage</h2>
+            <p>Cet itinéraire vous plaît mais vous souhaitez l'adapter ? Remplissez ce formulaire pour recevoir une proposition sur mesure !</p>
+            
+            <form action="#" method="POST">
+                
+                <!-- Question 1 : Avec qui -->
+                <div class="form-group">
+                    <label>Avec qui voyagez-vous ?</label>
+                    <select name="companions" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="seul">Seul(e)</option>
+                        <option value="famille">En famille</option>
+                        <option value="amis">Entre amis</option>
+                    </select>
+                </div>
+
+                <!-- Question 2 : Budget -->
+                <div class="form-group">
+                    <label>Quel est votre budget estimé ?</label>
+                    <select name="budget" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="petit">Petit budget / Confort simple</option>
+                        <option value="moyen">Budget moyen / Standard 3-4 étoiles</option>
+                        <option value="gros">Gros budget / Luxe & Exception</option>
+                    </select>
+                </div>
+
+                <!-- Question 3 : Style de vacances -->
+                <div class="form-group">
+                    <label>Quel style de vacances préférez-vous ?</label>
+                    <select name="style" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="culturel">🏛️ Culturel (Temples, musées, histoire)</option>
+                        <option value="festif">🎉 Festif (Soirées, bars, ambiance locale)</option>
+                        <option value="culinaire">🍜 Culinaire (Street-food, marchés, cours de cuisine)</option>
+                        <option value="loisir">💆 Activités de loisir (Détente, shopping, massages)</option>
+                        <option value="mix">✨ Un peu de tout ! (Équilibre parfait)</option>
+                    </select>
+                </div>
+
+                <!-- Question 4 : Précisions -->
+                <div class="form-group">
+                    <label>Avez-vous des envies particulières ? (Optionnel)</label>
+                    <textarea name="message" rows="4" placeholder="Dites-nous en plus sur vos attentes (ex: besoin d'un lit bébé, allergies alimentaires, envie de voir un match de Muay Thaï...)"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit">Recevoir mon itinéraire sur mesure</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 Thailand Dream Tours. Conçu avec passion.</p>
+    </footer>
+
+</body>
+</html>

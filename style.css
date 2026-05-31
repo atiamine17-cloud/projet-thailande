@@ -1,0 +1,608 @@
+/* =========================================
+   === 1. VARIABLES, RESET & BASE ===
+   ========================================= */
+:root {
+    --primary-blue: #007bff;
+    --dark-blue: #003366;
+    --light-blue: #e6f2ff;
+    --white: #ffffff;
+    --gray-text: #555555;
+    --gray-bg: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Défilement fluide pour les ancres */
+}
+
+body {
+    background-color: var(--white);
+    color: var(--gray-text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--dark-blue);
+}
+
+/* =========================================
+   === 2. EN-TÊTE (HEADER) ===
+   ========================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    color: var(--primary-blue);
+}
+
+nav ul {
+    align-items: center;
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    
+}
+
+nav ul li a {
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-blue);
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-outline {
+    display: block;
+    text-align: center;
+    background: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+/* =========================================
+   === 3. SECTIONS HERO (BANNIÈRES HAUT) ===
+   ========================================= */
+/* Hero de la page d'accueil */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0, 51, 102, 0.4), rgba(0, 51, 102, 0.4)), url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=80') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Hero des pages Destinations (Bangkok, Phuket...) */
+.hero-destination {
+    background: linear-gradient(rgba(0, 51, 102, 0.4), rgba(0, 51, 102, 0.4)), url('https://images.unsplash.com/photo-1541625902166-5085e683b547?auto=format&fit=crop&w=1600&q=80') center/cover;
+    height: 40vh;
+}
+
+/* Hero de la page Road Trip */
+.hero-roadtrip {
+    background: linear-gradient(rgba(0, 51, 102, 0.5), rgba(0, 51, 102, 0.5)), url('https://customasiatravel.com/storage/photos/25/Blog/thailand/planning-a-trip-to-thailand.webp') center/cover;
+    height: 40vh;
+}
+
+/* =========================================
+   === 4. COMPOSANTS DE LA PAGE D'ACCUEIL ===
+   ========================================= */
+/* Barre de recherche */
+.search-bar {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    display: flex;
+    gap: 15px;
+    width: 80%;
+    max-width: 900px;
+    margin: -40px auto 40px auto;
+    position: relative;
+    z-index: 10;
+}
+
+.search-bar select, .search-bar input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: var(--gray-text);
+}
+
+/* Section Nos Destinations Phares */
+.destinations {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.destinations h2 {
+    color: var(--dark-blue);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.grid {
+    display: grid;
+    /* auto-fill empêche la dernière carte de s'étirer */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    width: 100%;
+    max-width: 350px; /* Taille maximale pour uniformiser */
+    margin: 0 auto;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-content h3 {
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.price {
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+/* Bannière Road Trip (Accueil) */
+.roadtrip-section {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.roadtrip-section h2 {
+    color: var(--dark-blue);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.roadtrip-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 350px;
+    background: linear-gradient(rgba(0, 51, 102, 0.4), rgba(0, 51, 102, 0.6)), url('https://images.goway.com/production/hero/iStock-1495109371.jpg?VersionId=x8VErjrFTCi0Wur95fUkS9u6ziS2FbDG') center/cover;
+    border-radius: 15px;
+    text-decoration: none;
+    color: var(--white);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.roadtrip-banner:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.3);
+}
+
+.roadtrip-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.roadtrip-content h3 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.roadtrip-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.roadtrip-content .btn-primary {
+    display: inline-block;
+}
+
+/* Section Pourquoi partir avec nous ? */
+.features {
+    background-color: var(--light-blue);
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.features h2 {
+    color: var(--dark-blue);
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-item {
+    flex: 1;
+    min-width: 250px;
+    color: var(--dark-blue);
+}
+
+.feature-item h3 {
+    margin: 15px 0 10px 0;
+    color: var(--primary-blue);
+}
+
+/* =========================================
+   === 5. COMPOSANTS DES SOUS-PAGES ===
+   ========================================= */
+/* Section Choix des Formules (7, 10, 14 jours, etc.) */
+.packages-section {
+    padding: 60px 5% 20px 5%;
+    text-align: center;
+    background-color: var(--white);
+}
+
+.packages-section h2 {
+    color: var(--dark-blue);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.package-card {
+    background-color: var(--gray-bg);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-decoration: none;
+    color: var(--gray-text);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: var(--primary-blue);
+}
+
+.package-card h3 {
+    color: var(--dark-blue);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.package-card p {
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+.highlight-card {
+    background-color: var(--light-blue);
+    border-color: var(--primary-blue);
+}
+
+.highlight-card h3 {
+    color: var(--primary-blue);
+}
+
+/* Section Itinéraire Détaillé */
+.itinerary-section { 
+    padding: 60px 5%; 
+    max-width: 900px; 
+    margin: 0 auto; 
+}
+
+.itinerary-header { 
+    text-align: center; 
+    margin-bottom: 50px; 
+}
+
+.itinerary-header h2 { 
+    color: var(--dark-blue); 
+    font-size: 2.5rem; 
+    margin-bottom: 10px; 
+}
+
+.day-card { 
+    border-left: 4px solid var(--primary-blue); 
+    padding-left: 25px; 
+    margin-bottom: 40px; 
+    position: relative; 
+}
+
+.day-title { 
+    color: var(--dark-blue); 
+    font-size: 1.4rem; 
+    margin-bottom: 15px; 
+    display: flex; 
+    align-items: center; 
+}
+
+.day-title span { 
+    background-color: var(--primary-blue); 
+    color: var(--white); 
+    padding: 5px 12px; 
+    border-radius: 5px; 
+    font-size: 1rem; 
+    margin-right: 15px; 
+}
+
+.itinerary-action { 
+    text-align: center; 
+    margin-top: 60px; 
+    padding-top: 30px; 
+    border-top: 1px solid #ddd; 
+}
+
+.price-summary { 
+    font-size: 1.5rem; 
+    color: var(--dark-blue); 
+    margin-bottom: 20px; 
+}
+
+.price-summary strong { 
+    color: var(--primary-blue); 
+    font-size: 2rem; 
+}
+
+/* Formulaire de Personnalisation */
+.customization-form { 
+    background-color: var(--light-blue); 
+    padding: 60px 5%; 
+}
+
+.form-container { 
+    background: var(--white); 
+    max-width: 700px; 
+    margin: 0 auto; 
+    padding: 40px; 
+    border-radius: 10px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+}
+
+.form-container h2 { 
+    color: var(--dark-blue); 
+    text-align: center; 
+    margin-bottom: 10px; 
+    font-size: 2rem; 
+}
+
+.form-container p { 
+    text-align: center; 
+    margin-bottom: 30px; 
+    color: var(--gray-text); 
+}
+
+.form-group { 
+    margin-bottom: 25px; 
+}
+
+.form-group label { 
+    display: block; 
+    font-weight: bold; 
+    color: var(--dark-blue); 
+    margin-bottom: 10px; 
+}
+
+.form-group select, .form-group textarea { 
+    width: 100%; 
+    padding: 15px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px; 
+    font-size: 1rem; 
+    color: var(--gray-text); 
+    background-color: var(--gray-bg); 
+    transition: border-color 0.3s; 
+    font-family: inherit; 
+}
+
+.form-group select:focus, .form-group textarea:focus { 
+    border-color: var(--primary-blue); 
+    outline: none; 
+    background-color: var(--white); 
+}
+
+.btn-submit { 
+    width: 100%; 
+    font-size: 1.2rem; 
+    padding: 15px; 
+    margin-top: 10px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+}
+
+/* =========================================
+   === 6. PIED DE PAGE (FOOTER) ===
+   ========================================= */
+footer {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    padding: 40px 20px 20px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px; /* Espace entre les colonnes */
+    max-width: 900px;
+    margin: 0 auto 30px auto;
+    flex-wrap: wrap; /* Permet de passer à la ligne sur petit écran */
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-column h4 {
+    color: var(--light-blue);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-link {
+    color: var(--white);
+    margin-bottom: 10px;
+    font-size: 1rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+/* Effet au survol des liens (devient bleu clair) */
+.footer-link:hover {
+    color: var(--primary-blue);
+    transform: translateX(5px); /* Petit effet de décalage très élégant */
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Ligne séparatrice discrète */
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaaaaa;
+}
+
+/* Pour les téléphones : on réduit l'espace entre les colonnes */
+@media (max-width: 768px) {
+    .footer-container {
+        gap: 30px;
+        flex-direction: column;
+    }
+}
+/* =========================================
+   === 7. RESPONSIVE DESIGN (MOBILES) ===
+   ========================================= */
+@media (max-width: 768px) {
+    header { 
+        flex-direction: column; 
+        gap: 15px; 
+    }
+    
+    .search-bar { 
+        flex-direction: column; 
+        margin-top: 20px; 
+    }
+    
+    .features-grid { 
+        flex-direction: column; 
+    }
+    
+    .roadtrip-banner {
+        height: 250px;
+    }
+    
+    .roadtrip-content h3 {
+        font-size: 1.8rem;
+    }
+    
+    .roadtrip-content p {
+        font-size: 1rem;
+    }
+}

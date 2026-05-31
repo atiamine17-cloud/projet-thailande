@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Trips en Thaïlande - Thailand Dream Tours</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">🐘 Thailand <span>Dream Tours</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Destinations</a></li>
+                <li><a href="#">Circuits</a></li>
+                <li><a href="#">Sur Mesure</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="btn-primary">Demander un Devis</button>
+    </header>
+
+    <!-- HERO SECTION ROAD TRIP -->
+    <section class="hero hero-roadtrip">
+        <h1>Road Trips en Thaïlande</h1>
+        <p>Prenez le volant et explorez le Pays du Sourire en totale liberté</p>
+    </section>
+
+    <!-- SECTION CHOIX DE LA FORMULE -->
+    <section class="packages-section">
+        <h2>Choisissez votre aventure sur les routes</h2>
+        <div class="packages-grid">
+            
+            <!-- Formule 12 Jours -->
+            <a href="#itinerary" class="package-card">
+                <h3>12 Jours</h3>
+                <p>La Boucle du Nord</p>
+                <span class="btn-outline">Voir l'exemple</span>
+            </a>
+            
+            <!-- Formule 16 Jours -->
+            <a href="#itinerary" class="package-card">
+                <h3>16 Jours</h3>
+                <p>De Bangkok aux Îles</p>
+                <span class="btn-outline">Voir l'exemple</span>
+            </a>
+            
+            <!-- Formule 21 Jours -->
+            <a href="#itinerary" class="package-card">
+                <h3>21 Jours</h3>
+                <p>Le Grand Tour Complet</p>
+                <span class="btn-outline">Voir l'exemple</span>
+            </a>
+            
+            <!-- Formule Sur Mesure -->
+            <a href="#custom-form" class="package-card highlight-card">
+                <h3>Personnalisée</h3>
+                <p>Votre route, vos règles</p>
+                <span class="btn-primary">Créer mon road trip</span>
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- EXEMPLE D'ITINÉRAIRE (La Boucle du Nord) -->
+    <section id="itinerary" class="itinerary-section">
+        <div class="itinerary-header">
+            <h2>Exemple d'itinéraire : La Boucle du Nord (12 Jours)</h2>
+            <p>Un road trip mythique à travers les montagnes, les rizières et les villages pittoresques de la province de Mae Hong Son.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jours 1 & 2</span> Départ de Chiang Mai</h3>
+            <p>Récupération de votre véhicule de location (voiture ou moto). Découverte de la vieille ville de Chiang Mai pour vous acclimater avant de prendre la route vers les montagnes verdoyantes.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jours 3 & 4</span> La route aux 762 virages vers Pai</h3>
+            <p>Conduite sur l'une des routes les plus célèbres d'Asie. Arrêts aux cascades de Mok Fa et aux sources chaudes. Arrivée dans l'ambiance bohème du village de Pai, niché dans la vallée. Exploration du canyon de Pai au coucher du soleil.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jours 5 & 6</span> Immersion à Mae Hong Son</h3>
+            <p>Poursuite de la route à travers des paysages spectaculaires près de la frontière birmane. Visite des temples birmans de Mae Hong Son, du lac de Chong Kham et des villages traditionnels environnants.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jours 7 & 8</span> Mae Sariang et la nature brute</h3>
+            <p>Descente vers le sud par la route 108. Étape paisible à Mae Sariang, une petite ville authentique épargnée par le tourisme de masse, entourée de rizières en terrasses et de rivières sauvages.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jours 9 & 10</span> Parc National de Doi Inthanon</h3>
+            <p>Ascension motorisée vers le point culminant de la Thaïlande (2 565 mètres). Randonnée sur les sentiers de Kew Mae Pan pour admirer la mer de nuages et visite des impressionnantes cascades de Wachirathan.</p>
+        </div>
+
+        <div class="day-card">
+            <h3 class="day-title"><span>Jours 11 & 12</span> Retour à Chiang Mai</h3>
+            <p>Derniers kilomètres pour boucler la boucle. Restitution du véhicule, massage thaïlandais bien mérité pour détendre les muscles, et soirée d'adieu autour d'un bon repas de rue avant votre vol.</p>
+        </div>
+
+        <div class="itinerary-action">
+            <p class="price-summary">À partir de <strong>890 €</strong> / personne (Véhicule inclus)</p>
+            <button class="btn-primary">Réserver ce Road Trip</button>
+        </div>
+    </section>
+
+    <!-- QUESTIONNAIRE DE PERSONNALISATION -->
+    <section id="custom-form" class="customization-form">
+        <div class="form-container">
+            <h2>Personnalisez votre Road Trip</h2>
+            <p>Quel véhicule ? Quel rythme ? Dites-nous tout pour que nous préparions la route parfaite pour vous !</p>
+            <form action="#" method="POST">
+                
+                <div class="form-group">
+                    <label>Quel type de véhicule préférez-vous ?</label>
+                    <select name="vehicle" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="voiture">Voiture économique</option>
+                        <option value="suv">SUV / 4x4 (plus de confort)</option>
+                        <option value="moto">Moto / Scooter</option>
+                        <option value="van">Van aménagé</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Avec qui voyagez-vous ?</label>
+                    <select name="companions" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="seul">Seul(e)</option>
+                        <option value="couple">En couple</option>
+                        <option value="famille">En famille</option>
+                        <option value="amis">Entre amis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Combien de temps souhaitez-vous partir ?</label>
+                    <select name="duration" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="12j">Environ 12 Jours</option>
+                        <option value="16j">Environ 16 Jours</option>
+                        <option value="21j">Environ 21 Jours</option>
+                        <option value="autre">Autre (précisez ci-dessous)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Avez-vous des envies particulières ? (Optionnel)</label>
+                    <textarea name="message" rows="4" placeholder="Ex: Je veux absolument conduire dans le sud, j'ai besoin d'un siège auto, je souhaite des hôtels avec parking..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit">Recevoir mon itinéraire sur mesure</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Contactez-nous</h4>
+                <a href="mailto:contact@thailanddreamtours.com" class="footer-link">✉️ contact@thailanddreamtours.com</a>
+                <a href="https://wa.me/33600000000" class="footer-link" target="_blank">💬 WhatsApp : +33 6 00 00 00 00</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Suivez-nous</h4>
+                <a href="https://instagram.com/votre_compte" class="footer-link" target="_blank">📸 Instagram</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Thailand Dream Tours. Conçu avec passion.</p>
+        </div>
+    </footer>
+</html>
